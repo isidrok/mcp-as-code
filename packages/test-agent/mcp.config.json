@@ -1,0 +1,10 @@
+{
+  "servers": [
+    {
+      "name": "test",
+      "transport": "stdio",
+      "command": "pnpm",
+      "args": ["--filter", "test-mcp-server", "start"]
+    }
+  ]
+}
