@@ -43,12 +43,12 @@ export async function buildMcpGlobal(
     );
 
     // evalClosure maps $0 → hostFn inside the isolate
-    context.evalClosureSync(
+    await context.evalClosure(
       `globalThis.mcp.${camelServer}.${camelTool} = function(args) {
         return new Promise(function(resolve, reject) {
-          $0.applyAsync(undefined, [JSON.stringify(args === undefined ? {} : args)], {
+          $0.apply(undefined, [JSON.stringify(args === undefined ? {} : args)], {
             arguments: { copy: true },
-            result: { promise: true }
+            result: { promise: true, copy: true }
           })
           .then(function(json) { resolve(JSON.parse(json)); })
           .catch(reject);

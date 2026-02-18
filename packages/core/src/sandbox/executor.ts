@@ -49,14 +49,10 @@ export async function executeCode(
     let errorMessage: string | undefined;
     try {
       const script = await isolate.compileScript(wrapped);
-      const resultRef = await script.run(context, {
+      await script.run(context, {
         result: { promise: true },
         timeout: EXECUTION_TIMEOUT_MS,
       });
-      // If the script returned a promise, await it
-      if (resultRef && typeof resultRef === "object" && "then" in resultRef) {
-        await (resultRef as Promise<unknown>);
-      }
     } catch (err) {
       errorMessage = err instanceof Error ? err.message : String(err);
     }
