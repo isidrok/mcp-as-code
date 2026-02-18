@@ -18,9 +18,12 @@ export class Agent {
 
     const executeJavascript = tool(
       async ({ code }: { code: string }) => {
-        console.error("\n[sandbox] executing...");
+        console.error("\n[sandbox] executing...", code);
         const result = await executeCode(code, tools, this.manager);
-        console.error(`[sandbox] done in ${result.durationMs}ms`);
+        console.error(
+          `[sandbox] done in ${result.durationMs}ms`,
+          result.stdout,
+        );
         if (result.error) console.error(`[sandbox] error: ${result.error}`);
         return result.error
           ? `ERROR: ${result.error}\nOUTPUT: ${result.stdout}`
